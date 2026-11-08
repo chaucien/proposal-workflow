@@ -1,4 +1,4 @@
 interface:
   display_name: "科研开题"
-  short_description: "从模糊想法逐步形成选题、研究方案和开题报告，并支持答辩准备"
+  short_description: "从模糊想法逐步形成选题、研究方案与逻辑严谨的开题报告"
   default_prompt: "使用 $proposal-workflow，根据我已有的想法和材料推进开题工作。"
