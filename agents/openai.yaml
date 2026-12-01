@@ -1,4 +1,4 @@
 interface:
-  display_name: "科研开题"
-  short_description: "从模糊想法逐步形成选题、研究方案与逻辑严谨的开题报告"
-  default_prompt: "使用 $proposal-workflow，根据我已有的想法和材料推进开题工作。"
+  display_name: "研究生学位论文开题 Skill"
+  short_description: "从模糊想法收敛到有依据的研究生学位论文选题、研究方案与开题报告 PDF"
+  default_prompt: "使用 $proposal-workflow，根据我已有的想法和材料推进研究生学位论文开题工作。"
