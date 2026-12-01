@@ -1,124 +1,94 @@
 # 研究生学位论文开题 Skill
 
-**从一个想法，到一份论证清晰、方案具体的研究生学位论文开题报告。**
+**从一句模糊想法到一份有文献依据、逻辑连贯、方案可落地的开题报告。**
 
-研究生学位论文开题 Skill，将选题探索、文献比较、研究框架、方案设计和报告写作组织成一套连续推进的工作流。你可以从一句模糊的想法开始，也可以带着已有题目、文献或草稿接入，逐步明确值得研究的问题、准备作出的推进，以及实现目标的具体路径。
+`proposal-workflow` 是一套面向通用 Agent Skill 生态的多阶段开题工作流。它把研究生学位论文开题拆解为建档、文献调研、选题收敛、研究逻辑设计、研究方案设计与报告写作排版六个环节，既支持从零起步，也支持带着已有题目、文献或草稿中途切入。
 
-每一步都有明确产出，每次推进都有评价依据。内容敲定后，使用你指定的 LaTeX 模板生成 PDF，同时交付可再次编译的源文件。内置**示例开题报告模板**，可直接使用，也可替换为自己需要的模板。
-
-## 让选题在文献中收敛
-
-从你的兴趣、观察和现有材料出发，检索专业术语与相关研究，比较已有工作、争议和推进空间。文献帮助形成候选，候选决定下一轮需要回答什么；经过反复比较与修订，研究问题、价值和边界逐步清晰。
-
-候选选题以同一张表并列呈现，给出最高五星的推荐等级和具体理由。选题的推进依靠实际论证、研究条件和关键取舍。
-
-## 让研究内容共同支撑目标
-
-围绕已经明确的问题与目标，提炼关键困难，划分必要的研究内容，说明每项内容的作用、预期产出及相互关系，形成拟研究框架和有比较依据的拟贡献、拟创新点。
-
-随后把框架落实为具体方案：用什么材料，采用什么方法，如何实施，怎样验证或论证，现有资源和研究周期能否支撑。研究内容、方法与贡献在同一条逻辑中展开。
-
-## 让每一次推进都可接续
-
-开题信息、文献矩阵、调研总结、候选论证、研究框架和研究方案，持续保存在结构明确的 Markdown 文档中。项目档案记录当前判断、有效材料和下一步，已有成果可以直接复用。
-
-每个关键判断都对应通过条件和具体依据；发现缺口时，回到负责该问题的环节定向修订。下一次继续时，从已有成果接着推进。
-
-## 研究生学位论文开题工作流
-
+## 工作流总览
 ![研究生学位论文开题工作流](figs/研究生学位论文开题工作流.svg)
 
-| 动作 | 使用的子 skill | 主要产出 |
-| --- | --- | --- |
-| 1. 梳理开题信息并建档 | [proposal-intake](skills/proposal-intake/SKILL.md) | 开题信息.md |
-| 2. 文献调研 | [proposal-literature-review](skills/proposal-literature-review/SKILL.md) | 文献矩阵.md、文献调研与总结.md |
-| 3. 选题分析与收敛 | [proposal-topic-selection](skills/proposal-topic-selection/SKILL.md) | 候选选题与论证.md |
-| 4. 设计研究内容与逻辑结构 | [proposal-research-logic](skills/proposal-research-logic/SKILL.md) | 拟研究框架.md |
-| 5. 设计研究方案并分析可行性 | [proposal-methodology](skills/proposal-methodology/SKILL.md) | 研究方案.md |
-| 6. 写作、定稿与排版核验 | [proposal-writing](skills/proposal-writing/SKILL.md) | 开题报告.md、开题报告.pdf、LaTeX 源文件 |
+| 阶段 | 子 Skill | 解决什么问题 | 主要产出 |
+| --- | --- | --- | --- |
+| 1. 开题建档 | [proposal-intake](skills/proposal-intake/SKILL.md) | 梳理原始想法、研究背景、已有材料与约束条件，建立项目档案 | `开题信息.md` |
+| 2. 文献调研 | [proposal-literature-review](skills/proposal-literature-review/SKILL.md) | 检索与比较相近工作、争议及推进空间，沉淀可复用文献证据 | `文献矩阵.md`、`文献调研与总结.md` |
+| 3. 选题收敛 | [proposal-topic-selection](skills/proposal-topic-selection/SKILL.md) | 并列比较候选选题（含最高五星推荐与理由），收敛问题与边界 | `候选选题与论证.md` |
+| 4. 研究逻辑 | [proposal-research-logic](skills/proposal-research-logic/SKILL.md) | 提炼关键困难，划分研究内容与组织关系，形成拟贡献与拟创新点 | `拟研究框架.md` |
+| 5. 研究方案 | [proposal-methodology](skills/proposal-methodology/SKILL.md) | 细化实施路线、验证方式、创新差异、资源条件与进度风险 | `研究方案.md` |
+| 6. 写作交付 | [proposal-writing](skills/proposal-writing/SKILL.md) | 逐节形成 Markdown 正文，定稿后按模板生成 PDF 并逐页核验 | `开题报告.md`、`开题报告.pdf`、`latex/` |
 
-2↔3反复迭代，形成有依据且当前拟推进的选题；4明确研究结构、拟贡献与拟创新点；5落实实施、验证与可行性；6完成正文和 PDF 交付。每个阶段按实际依据判断能否推进，未通过时定向修订。
+**推进与返修机制**：节点 `2 ↔ 3` 反复迭代，直至形成有文献依据的拟推进选题；文献调研作为共享能力，后续环节遇到证据缺口时可随时定向补查（共同维护同一份文献矩阵与总结，不另建副本）。任一环节未通过检查时，按缺口定位原因并回到对应模块修订，仅复核受影响成果。详细输入输出与通过条件见 [SKILL.md#工作衔接](SKILL.md#工作衔接)。
 
-输入输出、通过条件与返修关系见[主 skill 的工作衔接](SKILL.md#工作衔接)及对应子模块。
+## 安装与使用
 
-## 安装与快速开始
+### 安装方式
 
-### 直接读取源码
+本工作流遵循通用 `SKILL.md` 规范，适用于各类支持 Agent Skills 的 AI 编程或通用助手：
 
-收到 `proposal-workflow/` 文件夹后，可以在支持读取本地文件的 AI 助手中指定读取 [SKILL.md](SKILL.md)。同时保留其下全部子目录，助手会按当前任务读取相应模块和模板。课题材料保存在单独的课题目录，避免写入 skill 源码。
+1. **作为 Skill 安装（推荐）**：将完整的 `proposal-workflow/` 文件夹整体放入所用助手的 Skills 目录（例如项目级 `.agents/skills/`、用户级 `~/.agents/skills/`，或对应客户端的自定义 skills 路径），保留内部全部子目录。
+2. **直接引用源码**：若助手支持读写本地文件但未配置 Skills 目录，直接在对话中指定读取 [SKILL.md](SKILL.md)，助手会按当前阶段自动加载对应子模块与模板。
 
-### Codex 本地使用
+> [!IMPORTANT]
+> 请始终将个人课题材料保存在**独立的课题目录**中，不要写入 `proposal-workflow/` 源码目录。
 
-将完整 `proposal-workflow/` 文件夹放入用户级 `~/.agents/skills/`，或项目级 `.agents/skills/`。主入口与其内部子目录整体保留；如果已有同名安装，先核对原有内容再更新。安装路径和调用方式见 [Codex 官方技能说明](https://learn.chatgpt.com/docs/build-skills)。
+### 文献管理建议（可选）
 
-安装后可使用以下提示：
+关键文献精读需要原文 PDF，推荐使用 **Zotero** 统一管理文献，并通过 Zotero MCP（或导出的 `.bib` 与本地附件目录）让助手统一读取原文与题录，定稿时可直接导出标准 `ref.bib`。未配置 Zotero 时，也可先联网检索，遇到付费墙论文再手动下载 PDF 到本地供助手阅读。
 
-```text
-使用 $proposal-workflow。我是一名硕士生，目前只有一个想法：……
-请先梳理开题信息，再结合实际文献逐步形成候选选题。
-将过程材料保存在我指定的课题目录。
-```
+### 按当前进度开始
 
-接续已有课题：
+**场景 A：只有一个模糊想法（从零启动）**
 
 ```text
-使用 $proposal-workflow，读取当前课题的开题信息.md 和已有材料，
-根据实际成果接着推进，优先处理影响当前阶段的缺口。
+请使用 proposal-workflow skill。我是一名硕士生，目前只有一个初步想法：……
+请先梳理开题信息并建档，再结合实际文献逐步形成候选选题。
+过程材料保存在我的课题目录：<你的课题目录路径>
 ```
 
-正文敲定后：
+**场景 B：已有题目、文献或草稿（中途接续 / 查漏补缺）**
 
 ```text
-使用 $proposal-workflow。开题报告正文已经敲定，
-请按我指定的模板生成 PDF；未提供时使用内置示例模板，核对引用并逐页检查排版，
-同时保留 LaTeX 源文件、题录和必要图件。
+请使用 proposal-workflow skill，读取 <你的课题目录路径> 中的开题信息.md 及已有材料，
+根据当前实际成果接着推进，优先处理影响当前阶段通过的缺口。
 ```
 
-## 正文敲定后，交付正式 PDF
+**场景 C：正文已定稿（生成正式 PDF）**
 
-将 Markdown 正文映射到所选模板，按实际要求组织章节、表单和参考文献。内置示例提供完整的 LaTeX 排版文件；替换模板后，采用新模板对应的结构、样式和编译方式，核对引用、公式和图表，再逐页检查最终显示效果。
+```text
+请使用 proposal-workflow skill。开题报告正文已经敲定，
+请按我提供的 LaTeX 模板生成 PDF（未提供时使用内置示例模板），
+核对引用并逐页检查排版效果，同时保留可再次编译的源文件。
+```
 
-- [示例开题报告内容模板](skills/proposal-writing/assets/开题报告模板.md)：提供可按需要调整的 Markdown 框架。
-- [示例 LaTeX 主文件](skills/proposal-writing/assets/latex/main.tex)：附带完整排版依赖，可替换为自己的模板。
-- [模板来源与许可](skills/proposal-writing/assets/latex/NOTICE.md)：所采用版本、调整范围和原许可证。
-- [排版与检查流程](skills/proposal-writing/references/LaTeX排版与检查.md)：内容迁移、编译、引用和显示检查。
+## 课题目录与产出物
 
-默认课题文件按需要生成：
+过程文档按实际开展的阶段逐步生成，不预建空文件：
 
 ```text
 课题目录/
-├── 开题信息.md
-├── 文献矩阵.md
-├── 文献调研与总结.md
-├── 候选选题与论证.md
-├── 拟研究框架.md
-├── 研究方案.md
-├── 开题报告.md
-├── 开题报告.pdf
-└── latex/                 正文敲定后生成
+├── 开题信息.md          # 项目档案：背景、课题定义、约束、各模块状态与待办
+├── 文献矩阵.md          # 逐篇文献记录与实际阅读范围
+├── 文献调研与总结.md    # 调研轮次、现状概览、比较依据与未决事项
+├── 候选选题与论证.md    # 候选对比表、推荐等级、逐项论证与当前选择
+├── 拟研究框架.md        # 关键困难、研究内容划分、组织关系与拟贡献/创新点
+├── 研究方案.md          # 实施路线、验证方式、创新核验、可行性与进度风险
+├── 开题报告.md          # Markdown 正文（定稿前在此迭代）
+├── 开题报告.pdf         # 正文敲定并通过排版核查后的最终交付件
+└── latex/               # 正文敲定后生成，保留完整可编译源文件
     ├── main.tex
     ├── ref.bib
     └── styles/
 ```
 
-使用内置示例时，在课题的 `latex/` 中编译：
+### 模板与排版说明
+
+正文敲定后，工作流会将 `开题报告.md` 映射到指定 LaTeX 模板（用户模板优先，未指定时使用内置示例），核对引用、公式与图表并逐页检查显示效果：
+
+- 内容结构参考：[示例开题报告内容模板](skills/proposal-writing/assets/开题报告模板.md)
+- 内置排版文件：[示例 LaTeX 主文件](skills/proposal-writing/assets/latex/main.tex)（来源与许可见 [NOTICE.md](skills/proposal-writing/assets/latex/NOTICE.md)）
+- 迁移与检查规范：[LaTeX 排版与检查流程](skills/proposal-writing/references/LaTeX排版与检查.md)
+
+使用内置示例模板编译 PDF 需本地配置 `XeLaTeX`、`Biber` 与 `latexmk`（未配置 LaTeX 环境时，流程可止步于 `开题报告.md`），在课题的 `latex/` 目录下执行：
 
 ```bash
 latexmk -xelatex -interaction=nonstopmode -halt-on-error -file-line-error -outdir=.latex-build main.tex
 ```
-
-最终交付包括课题根目录的 `开题报告.pdf`、对应 LaTeX 源文件、题录和必要图件。正文、引用和排版共同通过检查后完成交付。
-
-## 运行条件
-
-助手需要能够读取和维护 Markdown，并具有实际可用的文献检索与原文阅读工具。Notion、Zotero 等可以按环境选用，不作为固定依赖。
-
-PDF 阶段需要所选模板对应的 LaTeX 环境；内置示例使用 XeLaTeX、Biber 与 latexmk。还需 PDF 文本提取和页面预览工具进行核查。模板必需的个人信息、实际研究基础和资源条件由用户提供，正文未敲定时继续使用 Markdown。
-
-## 来源与项目状态
-
-选题方法参考 [good-question](https://github.com/Rimagination/good-question)，具体方法出处保留在[选题子 skill](skills/proposal-topic-selection/SKILL.md#方法来源)中。示例模板的来源及第三方许可见[模板说明](skills/proposal-writing/assets/latex/NOTICE.md)。
-
-当前提供工作流源码、结构化模板和示例 LaTeX 模板。示例已通过独立编译、中文显示、公式、表格与引用检查；整套工作流的端到端效果仍待真实案例验证。
-
-研究生学位论文开题 Skill 自身的统一发布许可证尚待确定，内置模板的许可单独保留。发布内容为本目录中的方法、模板和说明，实际课题材料在独立课题目录中维护。
