@@ -1,0 +1,102 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% 上海交通大学研究生学位论文开题报告 LaTeX 模板
+% 基于 SJTU-Thesis-Proposal，来源与许可见同目录 NOTICE.md 和 LICENSE。
+% 保留学校表单、六部分正文及样式，使用时替换占位内容。
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass[a4paper,zihao=-4,AutoFakeBold]{ctexart}
+\usepackage{styles/sjtu-thesis-proposal}
+\usepackage{amsmath}
+\usepackage{booktabs,tabularx}
+\usepackage[hidelinks]{hyperref}
+\addbibresource{ref.bib}
+
+% 信息均由用户及其材料提供；课题来源只勾选真实适用项目。
+% signature-image 仅使用用户提供的签名文件；默认留空，生成手写签名线。
+\sjtuformsetup{
+  student-id     = {待填写学号},
+  name           = {待填写姓名},
+  degree-program = {待填写学生类别},
+  study-mode     = {待填写学习形式},
+  supervisor     = {待填写导师},
+  thesis-title   = {待填写论文题目},
+  school         = {待填写学院},
+  major          = {待填写专业},
+  date           = {待填写开题日期},
+  venue          = {待填写开题地点},
+  proposed-title = {},
+  research-sources = {
+    nsfc             = false,
+    nssfc            = false,
+    national-key     = false,
+    other-government = false,
+    industry         = false,
+    self-proposed    = false,
+    other            = false,
+    other-name       = {},
+  },
+  signature-image = {},
+  signature-text  = {},
+  signature-date  = {待填写签署日期},
+}
+
+\begin{document}
+\makecover
+\makeinstruction
+\makeprojectinfo
+\initbodyformat
+
+\vspace{-\parskip}
+\section{请综述课题国内外研究进展、现状、挑战与意义，可分节描述。
+  博士生不少于 10,000 汉字，硕士生不少于 5,000 汉字。
+  请在文中标注参考文献。
+  Please review the frontier, current status,
+  challenges and significance of the research topic.
+  The citations should be marked in the context
+  and listed in order at the end of this section.
+  No less than 8,000 words for doctoral students
+  and 4,000 words for master students if written in English.}
+
+\subsection{研究背景与问题}
+待填写：有依据的研究背景、实际问题及其重要性。
+
+\subsection{国内外研究现状}
+待填写：围绕研究问题比较既有路线、结论与适用条件，在相应位置引用已核实文献。
+
+\subsection{研究挑战、课题定位与意义}
+待填写：相近工作已经做到什么，本课题准备推进什么，以及其研究价值。
+
+\vspace{2\baselineskip}
+{%
+  \linespread{1.25}\selectfont
+  参考文献 References:\par
+  \vspace{-1em}
+  \printbibliography[heading=none]
+}
+
+\section{课题研究目标、主要研究内容和拟解决的关键问题。
+  Research objectives, main contents and key issues to be solved.}
+
+待填写：研究问题与目标、关键困难、研究内容及组织关系，承接拟研究框架。
+
+\section{拟采取的研究方法、研究方案及其可行性分析。
+  Research methods and research scheme to be adopted
+  and feasibility analysis.}
+
+待填写：各项研究内容的实施、技术路线、验证或论证方式，以及真实实施条件与可行性。
+
+\section{课题的创新点 Novelties of the proposed topic.}
+
+待填写：拟创新点、相近工作比较、实质推进及对应研究设计。
+
+\section{计划进度、预期成果 Research schedule, and expected outcomes.}
+
+待填写：符合实际时间与工作量的研究安排，以及与目标一致的预期成果。
+
+\section{与本课题有关的工作积累、已有的研究工作成绩。
+  Prior experience and accomplished achievements
+  related to the proposed topic.}
+
+待填写：用户已有且能够核实的相关文献阅读、材料、实验、方法、系统或研究成果。
+
+\makesignature
+\end{document}
