@@ -1,6 +1,8 @@
 ---
 name: proposal-workflow
 description: 协调研究生学位论文开题工作流，从模糊想法收敛到选题、研究方案和开题报告，正文敲定后通过 LaTeX 生成 PDF，支持自选模板并内置可替换的示例。用于启动、继续或审查开题工作；讨论 skill 架构不触发课题建档。
+metadata:
+  version: "1.2.4"
 ---
 
 # 研究生学位论文开题 Skill
