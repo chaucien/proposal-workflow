@@ -1,0 +1,30 @@
+# macOS 元数据
+.DS_Store
+._*
+
+# 编辑器与临时文件
+~$*
+*.swp
+*.tmp
+
+# 本地环境与凭据
+.env
+.env.*
+!.env.example
+
+# LaTeX 编译缓存（保留模板自带的 PDF 图件）
+.latex-build/
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+*.xdv

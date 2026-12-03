@@ -110,3 +110,9 @@
 ```bash
 latexmk -xelatex -interaction=nonstopmode -halt-on-error -file-line-error -outdir=.latex-build main.tex
 ```
+
+## 许可证
+
+本项目原创的 Skill 指令、文档和图件采用 [MIT 许可证](LICENSE)。
+
+内置 LaTeX 示例模板保留原作者 Boshi Yuan 的 [MIT 许可证](skills/proposal-writing/assets/latex/LICENSE)及[来源说明](skills/proposal-writing/assets/latex/NOTICE.md)。其中的上海交通大学校徽版权归上海交通大学所有，不属于软件 MIT 授权范围。
